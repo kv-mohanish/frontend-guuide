@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cosmic Quest Board | HTML CSS JS Project</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero" aria-labelledby="app-title">
+        <nav class="topbar" aria-label="Project navigation">
+          <a class="brand" href="#app-title" aria-label="Cosmic Quest Board home">
+            <span class="brand-mark" aria-hidden="true">✦</span>
+            <span>Cosmic Quest Board</span>
+          </a>
+          <div class="nav-actions">
+            <a href="#guide">Build guide</a>
+            <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch color theme">
+              <span aria-hidden="true">☾</span>
+              <span>Theme</span>
+            </button>
+          </div>
+        </nav>
+
+        <section class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">HTML • CSS • JavaScript capstone</p>
+            <h1 id="app-title">Launch your tasks like a mission control dashboard.</h1>
+            <p class="hero-description">
+              Build a polished, responsive quest tracker with form validation, filters,
+              localStorage persistence, dynamic progress stats, and a theme switcher.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#questForm">Create a quest</a>
+              <a class="button button-ghost" href="#guide">Read the guide</a>
+            </div>
+          </div>
+
+          <aside class="mission-card" aria-label="Current progress summary">
+            <div class="orbit-ring" aria-hidden="true"></div>
+            <p class="card-label">Mission Progress</p>
+            <strong id="progressPercent">0%</strong>
+            <span id="progressText">No quests completed yet</span>
+          </aside>
+        </section>
+      </header>
+
+      <main>
+        <section class="app-panel" aria-labelledby="dashboard-title">
+          <div class="section-heading">
+            <p class="eyebrow">Interactive project</p>
+            <h2 id="dashboard-title">Quest Dashboard</h2>
+            <p>
+              Add quests, set a difficulty, mark them complete, delete them, and watch the
+              statistics update instantly.
+            </p>
+          </div>
+
+          <div class="dashboard-layout">
+            <form class="quest-form" id="questForm">
+              <label for="questTitle">Quest title</label>
+              <input
+                id="questTitle"
+                name="questTitle"
+                type="text"
+                placeholder="Design a responsive navbar"
+                minlength="3"
+                required
+              />
+
+              <label for="questDifficulty">Difficulty</label>
+              <select id="questDifficulty" name="questDifficulty">
+                <option value="easy">Easy • 10 XP</option>
+                <option value="medium" selected>Medium • 25 XP</option>
+                <option value="hard">Hard • 50 XP</option>
+              </select>
+
+              <button class="button button-primary" type="submit">Add quest</button>
+              <p class="form-hint" id="formHint" aria-live="polite">
+                Tip: complete quests to increase your XP and unlock a higher rank.
+              </p>
+            </form>
+
+            <div class="stats-grid" aria-label="Quest statistics">
+              <article class="stat-card">
+                <span>Total</span>
+                <strong id="totalQuests">0</strong>
+              </article>
+              <article class="stat-card">
+                <span>Complete</span>
+                <strong id="completedQuests">0</strong>
+              </article>
+              <article class="stat-card">
+                <span>XP</span>
+                <strong id="xpTotal">0</strong>
+              </article>
+              <article class="stat-card">
+                <span>Rank</span>
+                <strong id="rankLabel">Cadet</strong>
+              </article>
+            </div>
+          </div>
+
+          <div class="toolbar" aria-label="Quest filters">
+            <button class="filter-button active" type="button" data-filter="all">All</button>
+            <button class="filter-button" type="button" data-filter="active">Active</button>
+            <button class="filter-button" type="button" data-filter="completed">Completed</button>
+          </div>
+
+          <ul class="quest-list" id="questList" aria-live="polite"></ul>
+        </section>
+
+        <section class="guide-panel" id="guide" aria-labelledby="guide-title">
+          <div class="section-heading">
+            <p class="eyebrow">Step-by-step guide</p>
+            <h2 id="guide-title">How to build this project</h2>
+            <p>
+              Follow these checkpoints to understand the core frontend topics behind the app.
+            </p>
+          </div>
+
+          <div class="guide-steps">
+            <article>
+              <span>01</span>
+              <h3>Plan the feature set</h3>
+              <p>
+                Define the data your app needs: a quest title, difficulty, XP value, complete
+                state, and unique ID. Planning first helps your HTML, CSS, and JavaScript work
+                toward the same goal.
+              </p>
+            </article>
+            <article>
+              <span>02</span>
+              <h3>Write semantic HTML</h3>
+              <p>
+                Use header, main, section, form, labels, buttons, and lists. Semantic elements
+                improve accessibility, make the page easier to scan, and give JavaScript stable
+                elements to target.
+              </p>
+            </article>
+            <article>
+              <span>03</span>
+              <h3>Create a responsive layout</h3>
+              <p>
+                Combine CSS custom properties, grid, flexbox, clamp(), and media queries so the
+                dashboard looks intentional on phones, tablets, and desktops.
+              </p>
+            </article>
+            <article>
+              <span>04</span>
+              <h3>Manage state in JavaScript</h3>
+              <p>
+                Store quests in an array, update that array when the user submits or clicks, and
+                re-render the interface from the current state. This keeps the UI predictable.
+              </p>
+            </article>
+            <article>
+              <span>05</span>
+              <h3>Use events and DOM rendering</h3>
+              <p>
+                Listen for submit and click events, generate list items with template strings,
+                and use data attributes to know which quest or filter the user selected.
+              </p>
+            </article>
+            <article>
+              <span>06</span>
+              <h3>Persist data locally</h3>
+              <p>
+                Save quests and theme preferences to localStorage. When the page loads again,
+                read saved values so the project feels like a real app.
+              </p>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
