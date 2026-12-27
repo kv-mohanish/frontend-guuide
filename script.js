@@ -75,12 +75,21 @@ let quests = loadQuests();
 let activeFilter = "all";
 
 function loadQuests() {
-  const savedQuests = localStorage.getItem(STORAGE_KEY);
-  return savedQuests ? JSON.parse(savedQuests) : starterQuests;
+  try {
+    const savedQuests = localStorage.getItem(STORAGE_KEY);
+    if (!savedQuests) return starterQuests;
+    const data = JSON.parse(savedQuests);
+    if (!Array.isArray(data)) return starterQuests;
+    return data.filter(quest => quest &&
+      typeof quest.id === "string" && /^[A-Za-z0-9_-]+$/.test(quest.id) &&
+      typeof quest.title === "string" && quest.title.trim().length >= 3 &&
+      Object.hasOwn(xpByDifficulty, quest.difficulty) &&
+      typeof quest.completed === "boolean");
+  } catch { return starterQuests; }
 }
 
 function saveQuests() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(quests));
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(quests)); } catch { /* continue in memory */ }
 }
 
 function getVisibleQuests() {
@@ -171,8 +180,8 @@ function addQuest(event) {
   const title = elements.titleInput.value.trim();
   const difficulty = elements.difficultyInput.value;
 
-  if (title.length < 3) {
-    elements.formHint.textContent = "Quest titles need at least 3 characters.";
+  if (title.length < 3 || title.length > 120 || !Object.hasOwn(xpByDifficulty, difficulty)) {
+    elements.formHint.textContent = "Enter a title between 3 and 120 characters and a valid difficulty.";
     return;
   }
 
@@ -224,18 +233,21 @@ function setFilter(event) {
   activeFilter = button.dataset.filter;
   elements.filterButtons.forEach((filterButton) => {
     filterButton.classList.toggle("active", filterButton === button);
+    filterButton.setAttribute("aria-pressed", String(filterButton === button));
   });
   renderQuests();
 }
 
 function applySavedTheme() {
-  const savedTheme = localStorage.getItem(THEME_KEY);
+  let savedTheme;
+  try { savedTheme = localStorage.getItem(THEME_KEY); } catch { /* use default */ }
   document.body.classList.toggle("light-theme", savedTheme === "light");
 }
 
 function toggleTheme() {
   const isLight = document.body.classList.toggle("light-theme");
-  localStorage.setItem(THEME_KEY, isLight ? "light" : "dark");
+  try { localStorage.setItem(THEME_KEY, isLight ? "light" : "dark"); } catch { /* continue in memory */ }
+  elements.themeToggle.setAttribute("aria-pressed", String(isLight));
 }
 
 applySavedTheme();

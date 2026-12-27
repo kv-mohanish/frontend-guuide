@@ -184,3 +184,6 @@ After finishing the base version, try these upgrades:
 ## Key takeaway
 
 This project combines the core skills used in many frontend apps: semantic structure, responsive styling, state-driven rendering, event handling, validation, persistence, and accessibility. Once you understand this pattern, you can reuse it to build habit trackers, shopping lists, study planners, budget dashboards, and portfolio widgets.
+
+## Regression tests
+Run `node --test test.cjs` (Node 20+) to check browser-storage resilience and quest validation. The static site itself requires no install or build.
